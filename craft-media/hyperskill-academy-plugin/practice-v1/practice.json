@@ -1,6 +1,6 @@
 {
  "title": "Hyperskill Academy plugin",
- "chapter": 2,
+ "chapter": 1,
  "quiz": [
   {
    "q": "Where do you install the Hyperskill Academy plugin from inside IntelliJ?",
