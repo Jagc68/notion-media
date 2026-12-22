@@ -1,0 +1,176 @@
+{
+ "title": "Primitive and reference types",
+ "chapter": 2,
+ "quiz": [
+  {
+   "q": "What does a variable of a reference type contain?",
+   "code": "",
+   "options": [
+    "The complete object",
+    "A reference to an object, or <code>null</code>",
+    "Always a number you can calculate with",
+    "A copy of the class"
+   ],
+   "answer": 1,
+   "explain": "The object lives on the heap; the variable only holds the way to it."
+  },
+  {
+   "q": "What does this print?",
+   "code": "int a = 12;\nint b = a;\na = 16;\nSystem.out.println(b);",
+   "options": [
+    "16",
+    "12",
+    "0",
+    "It does not compile"
+   ],
+   "answer": 1,
+   "explain": "<code>b</code> got its own copy of the value 12."
+  },
+  {
+   "q": "What does this print?",
+   "code": "String s = new String(\"Row\");\nString t = new String(\"Row\");\nSystem.out.println(s == t);",
+   "options": [
+    "<code>true</code>",
+    "<code>Row</code>",
+    "<code>false</code>",
+    "It does not compile"
+   ],
+   "answer": 2,
+   "explain": "Two times <code>new</code> means two objects, so the references differ."
+  },
+  {
+   "q": "What does this print?",
+   "code": "String s = new String(\"Row\");\nString t = s;\nSystem.out.println(s == t);",
+   "options": [
+    "<code>true</code>",
+    "<code>false</code>",
+    "<code>null</code>",
+    "A <code>NullPointerException</code>"
+   ],
+   "answer": 0,
+   "explain": "<code>t = s</code> copies the reference. Both point to the same object."
+  },
+  {
+   "q": "Which list contains only primitive types?",
+   "code": "",
+   "options": [
+    "<code>int</code>, <code>String</code>, <code>char</code>",
+    "<code>double</code>, <code>boolean</code>, <code>long</code>",
+    "<code>Scanner</code>, <code>int</code>, <code>byte</code>",
+    "<code>String</code>, <code>Scanner</code>, <code>float</code>"
+   ],
+   "answer": 1,
+   "explain": "<code>String</code> and <code>Scanner</code> are classes, so they are reference types."
+  },
+  {
+   "q": "What happens with this line?",
+   "code": "double weightKg = null;",
+   "options": [
+    "The value becomes 0.0",
+    "It prints <code>null</code>",
+    "It crashes while running",
+    "It does not compile"
+   ],
+   "answer": 3,
+   "explain": "A primitive cannot be <code>null</code>, and the compiler refuses the line."
+  },
+  {
+   "q": "What happens when you run this?",
+   "code": "String note = null;\nSystem.out.println(note);\nSystem.out.println(note.length());",
+   "options": [
+    "It prints <code>null</code>, then throws a <code>NullPointerException</code>",
+    "It prints <code>null</code> and 0",
+    "It does not compile",
+    "It prints <code>null</code> and 4"
+   ],
+   "answer": 0,
+   "explain": "Printing <code>null</code> is allowed; calling a method on it is not."
+  },
+  {
+   "q": "Why can <code>\"Squat\" == \"Squat\"</code> be <code>true</code>?",
+   "code": "",
+   "options": [
+    "<code>==</code> compares text for literals",
+    "Equal literals share one object in the string pool",
+    "<code>String</code> is a primitive type",
+    "Only because of a new rule in Java 25"
+   ],
+   "answer": 1,
+   "explain": "It is still a reference comparison; both sides happen to be the same object."
+  },
+  {
+   "q": "What changed for primitive and reference types between Java 23 and Java 25?",
+   "code": "",
+   "options": [
+    "<code>String</code> became a primitive",
+    "<code>==</code> now compares text",
+    "Nothing in the rules of this lesson",
+    "An <code>int</code> can be <code>null</code>"
+   ],
+   "answer": 2,
+   "explain": "Only the code around it can be shorter, with <code>void main()</code> and <code>IO.println</code>."
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "How many primitive types does Java have?",
+   "back": "Eight"
+  },
+  {
+   "front": "What is stored in an int variable?",
+   "back": "The value itself"
+  },
+  {
+   "front": "What is stored in a String variable?",
+   "back": "A reference to a String object, or null"
+  },
+  {
+   "front": "In which memory area do objects live?",
+   "back": "The heap"
+  },
+  {
+   "front": "How do you recognise a primitive type by its name?",
+   "back": "It is a lower case keyword, such as int"
+  },
+  {
+   "front": "Is String a primitive or a reference type?",
+   "back": "A reference type"
+  },
+  {
+   "front": "Which method checks if two strings have the same text?",
+   "back": "equals"
+  },
+  {
+   "front": "What does == compare for two reference variables?",
+   "back": "Whether both refer to the same object"
+  },
+  {
+   "front": "How many objects exist after String t = s; when s refers to one object?",
+   "back": "Still one; only the reference is copied"
+  },
+  {
+   "front": "What does null mean?",
+   "back": "The variable refers to no object"
+  },
+  {
+   "front": "Which exception do you get when you call a method on null?",
+   "back": "NullPointerException"
+  },
+  {
+   "front": "Where do equal string literals share one object?",
+   "back": "In the string pool"
+  },
+  {
+   "front": "Do the rules for primitive and reference types differ between Java 23 and Java 25?",
+   "back": "No, they are identical"
+  }
+ ],
+ "jshell": [
+  "int a = 8; int b = a; a = 16; System.out.println(b);",
+  "String s = new String(\"Row\"); String t = new String(\"Row\");",
+  "System.out.println(s == t);",
+  "System.out.println(s.equals(t));",
+  "String note = null; System.out.println(note);",
+  "note.length()"
+ ]
+}
