@@ -51,7 +51,7 @@
    "explain": "The first <code>*/</code> closes the comment. Java then reads <code>press */</code> as code, and that is not valid."
   },
   {
-   "q": "What happens with this line?",
+   "q": "What happens when this line is in your <code>Hello.java</code> file?",
    "code": "// saved in C:\\users\\gym",
    "options": [
     "Java skips it, like every comment",
