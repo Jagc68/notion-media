@@ -1,0 +1,180 @@
+{
+ "title": "Reading user input with Scanner",
+ "chapter": 2,
+ "quiz": [
+  {
+   "q": "The user types <code>Bench press</code> and presses Enter. What is printed?",
+   "code": "Scanner scanner = new Scanner(System.in);\nSystem.out.println(scanner.next());",
+   "options": [
+    "<code>Bench press</code>",
+    "<code>Bench</code>",
+    "<code>press</code>",
+    "An empty line"
+   ],
+   "answer": 1,
+   "explain": "<code>next()</code> reads one token and stops at the space. <code> press</code> stays behind for the next read."
+  },
+  {
+   "q": "The user types <code>8</code>, presses Enter, and wants to type a note. What is printed?",
+   "code": "Scanner scanner = new Scanner(System.in);\nint reps = scanner.nextInt();\nString note = scanner.nextLine();\nSystem.out.println(reps + \"[\" + note + \"]\");",
+   "options": [
+    "<code>8[]</code>, before the user can type a note",
+    "<code>8[8]</code>",
+    "Nothing, it waits for the note",
+    "It stops with an exception"
+   ],
+   "answer": 0,
+   "explain": "The Enter after <code>8</code> is still waiting, so <code>nextLine()</code> returns an empty text at once."
+  },
+  {
+   "q": "What is printed?",
+   "code": "Scanner scanner = new Scanner(\"3 sets\\nEasy\");\nscanner.nextInt();\nSystem.out.println(\"[\" + scanner.nextLine() + \"]\");",
+   "options": [
+    "<code>[3 sets]</code>",
+    "<code>[]</code>",
+    "<code>[ sets]</code>",
+    "<code>[Easy]</code>"
+   ],
+   "answer": 2,
+   "explain": "<code>nextInt()</code> took only the <code>3</code>. <code>nextLine()</code> returns the rest of that line, including the space."
+  },
+  {
+   "q": "Your program calls <code>nextInt()</code> and the user types <code>eight</code>. What happens?",
+   "code": "",
+   "options": [
+    "The variable becomes 0",
+    "The code does not compile",
+    "Java converts it to 8",
+    "The program stops with an <code>InputMismatchException</code>"
+   ],
+   "answer": 3,
+   "explain": "The code is fine, so it compiles. Only while running does Java see that the text is not a whole number."
+  },
+  {
+   "q": "Does this compile as <code>Hello.java</code>?",
+   "code": "public class Hello {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n    }\n}",
+   "options": [
+    "Yes, on JDK 23 and 25",
+    "Only on JDK 25",
+    "No, the import is missing",
+    "No, <code>System.in</code> does not exist"
+   ],
+   "answer": 2,
+   "explain": "A normal class needs <code>import java.util.Scanner;</code>, in Java 23 and in Java 25."
+  },
+  {
+   "q": "You want to read a full name such as <code>Anna de Vries</code>. Which method do you use?",
+   "code": "",
+   "options": [
+    "<code>next()</code>",
+    "<code>nextLine()</code>",
+    "<code>nextInt()</code>",
+    "<code>nextName()</code>"
+   ],
+   "answer": 1,
+   "explain": "<code>nextLine()</code> includes the spaces. <code>nextName()</code> does not exist."
+  },
+  {
+   "q": "The user types <code>4 60</code> on one line. What is printed?",
+   "code": "Scanner scanner = new Scanner(System.in);\nint sets = scanner.nextInt();\nint kg = scanner.nextInt();\nSystem.out.println(sets * kg);",
+   "options": [
+    "<code>240</code>",
+    "<code>460</code>",
+    "<code>4 60</code>",
+    "It waits for a second line"
+   ],
+   "answer": 0,
+   "explain": "A space separates tokens just like Enter does, so both numbers can be on one line."
+  },
+  {
+   "q": "What is true about <code>IO.readln(\"Sets: \")</code>?",
+   "code": "",
+   "options": [
+    "It returns an <code>int</code>",
+    "It needs a Scanner",
+    "It is a preview in Java 23 and final in Java 25",
+    "It replaced Scanner in Java 25"
+   ],
+   "answer": 2,
+   "explain": "It returns a <code>String</code> and needs no Scanner. Scanner still exists and works the same in both versions."
+  },
+  {
+   "q": "Does this compile on JDK 25?",
+   "code": "void main() {\n    int reps = IO.readln(\"Reps: \");\n    IO.println(reps);\n}",
+   "options": [
+    "Yes",
+    "No, <code>IO.readln</code> returns a <code>String</code>",
+    "No, <code>IO</code> needs an import",
+    "No, <code>main</code> must be <code>public static</code>"
+   ],
+   "answer": 1,
+   "explain": "Text does not fit in an <code>int</code>. Use <code>Integer.parseInt(IO.readln(\"Reps: \"))</code>."
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Which import does a normal class need for Scanner?",
+   "back": "<code>import java.util.Scanner;</code>"
+  },
+  {
+   "front": "How do you create a Scanner for the keyboard?",
+   "back": "<code>new Scanner(System.in)</code>"
+  },
+  {
+   "front": "What does <code>System.in</code> stand for?",
+   "back": "Standard input, normally the keyboard"
+  },
+  {
+   "front": "Which Scanner method reads a text with spaces?",
+   "back": "<code>nextLine()</code>"
+  },
+  {
+   "front": "What is a token for a Scanner?",
+   "back": "A piece of text between whitespace"
+  },
+  {
+   "front": "Which type does <code>nextInt()</code> return?",
+   "back": "<code>int</code>"
+  },
+  {
+   "front": "What does <code>nextInt()</code> leave behind after you press Enter?",
+   "back": "The Enter (line break)"
+  },
+  {
+   "front": "How do you skip the leftover Enter?",
+   "back": "Call <code>scanner.nextLine();</code> once"
+  },
+  {
+   "front": "Which exception do you get when <code>nextInt()</code> finds a word?",
+   "back": "<code>InputMismatchException</code>"
+  },
+  {
+   "front": "Why use <code>print</code> and not <code>println</code> for a question?",
+   "back": "The answer then appears on the same line"
+  },
+  {
+   "front": "What does a Scanner do when there is no input yet?",
+   "back": "It waits until the user presses Enter"
+  },
+  {
+   "front": "Which decimal sign does <code>nextDouble()</code> expect with Dutch settings?",
+   "back": "A comma, as in <code>82,5</code>"
+  },
+  {
+   "front": "Which type does <code>IO.readln</code> return?",
+   "back": "<code>String</code>"
+  },
+  {
+   "front": "How do you turn the String <code>\"8\"</code> into an int?",
+   "back": "<code>Integer.parseInt(\"8\")</code>"
+  }
+ ],
+ "jshell": [
+  "var text = new Scanner(\"3 sets\\nFelt easy\")",
+  "text.nextInt()",
+  "text.nextLine()",
+  "text.nextLine()",
+  "new Scanner(\"Bench press\").next()",
+  "new Scanner(\"eight\").nextInt()"
+ ]
+}
