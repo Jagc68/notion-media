@@ -1,0 +1,176 @@
+{
+ "title": "Comments",
+ "chapter": 2,
+ "quiz": [
+  {
+   "q": "What does this print?",
+   "code": "int reps = 8;\n// reps = 10;\nSystem.out.println(reps);",
+   "options": [
+    "<code>10</code>",
+    "<code>8</code>",
+    "<code>// reps = 10;</code>",
+    "Nothing, it does not compile"
+   ],
+   "answer": 1,
+   "explain": "The second line is a comment, so <code>reps</code> never changes."
+  },
+  {
+   "q": "What does this print?",
+   "code": "System.out.println(\"Go // now\");",
+   "options": [
+    "<code>Go</code>",
+    "<code>now</code>",
+    "Nothing, the text is not closed",
+    "<code>Go // now</code>"
+   ],
+   "answer": 3,
+   "explain": "Inside quotes, <code>//</code> is ordinary text."
+  },
+  {
+   "q": "What does this print?",
+   "code": "System.out.println(5 /* + 3 */ + 2);",
+   "options": [
+    "<code>7</code>",
+    "<code>10</code>",
+    "<code>5</code>",
+    "<code>5 /* + 3 */ + 2</code>"
+   ],
+   "answer": 0,
+   "explain": "Java skips <code>/* + 3 */</code> and calculates <code>5 + 2</code>."
+  },
+  {
+   "q": "What happens with this code?",
+   "code": "/* Day A /* squats */ press */\nSystem.out.println(\"Done\");",
+   "options": [
+    "It prints <code>Done</code>",
+    "It prints <code>press</code>",
+    "It does not compile",
+    "It runs and prints nothing"
+   ],
+   "answer": 2,
+   "explain": "The first <code>*/</code> closes the comment. Java then reads <code>press */</code> as code, and that is not valid."
+  },
+  {
+   "q": "What happens with this line?",
+   "code": "// saved in C:\\users\\gym",
+   "options": [
+    "Java skips it, like every comment",
+    "It does not compile",
+    "It prints the path",
+    "It only fails on Windows"
+   ],
+   "answer": 1,
+   "explain": "Java reads <code>\\u</code> as the start of a Unicode code, even in a comment. <code>sers</code> is not a valid code, so you get <code>illegal unicode escape</code>."
+  },
+  {
+   "q": "You open a comment with <code>/*</code> and there is no <code>*/</code> anywhere after it. What do you see?",
+   "code": "",
+   "options": [
+    "The error <code>unclosed comment</code>",
+    "The comment stops at the end of the line",
+    "A warning, and the program runs",
+    "An error while the program is running"
+   ],
+   "answer": 0,
+   "explain": "A block comment only ends at <code>*/</code>. Without one, the compiler reaches the end of the file and stops."
+  },
+  {
+   "q": "Which comment is directly meant for the <code>javadoc</code> tool?",
+   "code": "",
+   "options": [
+    "<code>// Prints the plan.</code>",
+    "<code>/* Prints the plan. */</code>",
+    "<code>\"Prints the plan.\"</code>",
+    "<code>/** Prints the plan. */</code>"
+   ],
+   "answer": 3,
+   "explain": "A doc comment starts with <code>/**</code> and stands directly above a class or method."
+  },
+  {
+   "q": "Which comment is the most useful above <code>int weightKg = 60;</code>?",
+   "code": "",
+   "options": [
+    "<code>// weightKg is 60</code>",
+    "<code>// an int variable</code>",
+    "<code>// deload week: lighter than normal</code>",
+    "<code>// here I make a variable</code>"
+   ],
+   "answer": 2,
+   "explain": "Only this one gives a reason that you cannot see in the code."
+  },
+  {
+   "q": "You write <code>/// Prints the **plan**.</code> above a method. Which statement is true?",
+   "code": "",
+   "options": [
+    "It is a Markdown doc comment in both Java 23 and Java 25",
+    "It only works in Java 25",
+    "It does not compile in Java 23",
+    "It is a block comment"
+   ],
+   "answer": 0,
+   "explain": "Markdown doc comments are final since Java 23. In older versions the line still compiles, but it is an ordinary comment."
+  }
+ ],
+ "flashcards": [
+  {
+   "front": "Where does a <code>//</code> comment end?",
+   "back": "At the end of the line"
+  },
+  {
+   "front": "Where does a <code>/*</code> comment end?",
+   "back": "At the first <code>*/</code>"
+  },
+  {
+   "front": "Can block comments be nested in Java?",
+   "back": "No"
+  },
+  {
+   "front": "Which characters open a classic doc comment?",
+   "back": "<code>/**</code>"
+  },
+  {
+   "front": "Which JDK tool turns doc comments into web pages?",
+   "back": "<code>javadoc</code>"
+  },
+  {
+   "front": "Where do you place a doc comment?",
+   "back": "Directly above the class or method it describes"
+  },
+  {
+   "front": "What does <code>//</code> mean inside quotes?",
+   "back": "Nothing special: it is ordinary text"
+  },
+  {
+   "front": "Which compiler error points to a missing <code>*/</code>?",
+   "back": "<code>unclosed comment</code>"
+  },
+  {
+   "front": "What should a good comment explain?",
+   "back": "Why the code is the way it is"
+  },
+  {
+   "front": "What does \"commenting out\" a line mean?",
+   "back": "Turning code into a comment so that it does not run"
+  },
+  {
+   "front": "Why can you safely delete commented-out code in a Git project?",
+   "back": "The old version is still in the Git history"
+  },
+  {
+   "front": "Since which Java version is <code>///</code> a Markdown doc comment?",
+   "back": "Java 23"
+  },
+  {
+   "front": "Which two characters are dangerous even in a comment?",
+   "back": "<code>\\u</code>, the start of a Unicode code"
+  }
+ ],
+ "jshell": [
+  "int sets = 3; // working sets",
+  "int reps = /* per set */ 8;",
+  "// sets = 5;",
+  "System.out.println(sets + \" x \" + reps);",
+  "System.out.println(\"Go // now\");",
+  "/* plan A /* plan B */ plan C */"
+ ]
+}
